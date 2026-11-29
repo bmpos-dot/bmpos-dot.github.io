@@ -255,7 +255,7 @@ const T = {
 let lang = 'ar'; // Arabic first; French when the visitor chose it\ntry { if (localStorage.getItem('bmpos.lang') === 'fr') lang = 'fr'; } catch (e) { /* private mode */ }
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 // an amount kept in one piece (in Arabic text the space of "18 000" would show "000 18")
-const money = (n) => `<span class="ltr" style="white-space:nowrap">${Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ')}</span> ${lang === 'ar' ? 'دج' : 'DA'}`;
+const money = (n) => `<span class="ltr" style="white-space:nowrap">\u2066${Math.round(Number(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}\u2069</span> ${lang === 'ar' ? 'دج' : 'DA'}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
   const L = T[lang];
