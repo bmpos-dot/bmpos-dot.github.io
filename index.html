@@ -19,7 +19,7 @@
     download: 'BMPOS-Setup.exe',              // link of the installation file (same folder, GitHub, Drive…)
     version: '1.9.7',
     size: '51 MB',
-    prices: { 1: '', 2: '', 3: '' },          // e.g. '15 000 دج' — empty = "ask us"
+    prices: { 1: 14000, 2: 18000, 3: 35000 }, // in DA — 0 = "ask us"
     facebookPixel: '',                        // Facebook pixel ID (ads) — empty = none
     tiktokPixel: '',                          // TikTok pixel ID — empty = none
   };
@@ -80,7 +80,7 @@ h2{font-size:clamp(26px,4vw,36px);font-weight:900;text-align:center;margin-botto
 .pk.star::before{content:attr(data-badge);position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--blue);color:#fff;border-radius:20px;padding:2px 14px;font-size:13px;font-weight:800;white-space:nowrap}
 [dir=ltr] .pk.star::before{transform:translateX(-50%)}
 .pk h3{font-size:24px;font-weight:900}
-.pk .pr{font-size:26px;font-weight:900;color:var(--blue);margin:8px 0 14px}
+.pk .pr{font-size:26px;font-weight:900;color:var(--blue);margin:8px 0 14px}.pk .pr+.save{margin:-10px 0 12px;background:#dcfce7;color:#166534;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700}
 .pk ul{list-style:none;flex:1;margin-bottom:18px}
 .pk li{padding:5px 0;padding-inline-start:26px;position:relative;font-size:15.5px;border-bottom:1px dashed var(--line)}
 .pk li::before{content:"✓";position:absolute;inset-inline-start:2px;color:var(--ok);font-weight:900}
@@ -171,7 +171,7 @@ const T = {
     download: 'حمّل وجرّب مجانا', dl_meta: 'Windows 10 / 11 · {size}', contact: 'اتصل بنا',
     meta: '🎁 جرّبو يومين مجانا · ✔ تحميل مباشر · ✔ ثبّتو في دقيقة',
     f_title: 'كلشي في برنامج واحد', f_lead: 'كل واش يحتاجو المحل، من البيع حتى الأرباح.',
-    p_title: 'اختار الـ Pack تاعك', p_lead: 'تخلّص مرة وحدة، والتحديثات مجانية.', ask: 'راسلنا للسعر', order: 'اطلب هذا الـ Pack', popular: 'الأكثر طلبا',
+    p_title: 'اختار الـ Pack تاعك', p_lead: 'تخلّص مرة وحدة، والتحديثات مجانية.', ask: 'راسلنا للسعر', save: '👍 غير {d} زيادة على Pack 1، وتربح الموردين، 3 محلات وعمال بلا حدود', order: 'اطلب هذا الـ Pack', popular: 'الأكثر طلبا',
     i_title: 'كيفاش تثبّت البرنامج', i_lead: '3 خطوات ساهلة، بلا ما تحتاج حتى واحد.',
     s1: 'حمّل البرنامج', s1p: 'اضغط «تحميل البرنامج» وخلّي الملف BMPOS-Setup يكمل التحميل.',
     s2: 'ثبّتو', s2p: 'حل الملف BMPOS-Setup. البرنامج يتثبّت وحدو، وتبان أيقونة BMPOS في البيرو.',
@@ -215,7 +215,7 @@ const T = {
     download: 'Télécharger et essayer', dl_meta: 'Windows 10 / 11 · {size}', contact: 'Nous contacter',
     meta: '🎁 Essai gratuit 2 jours · ✔ Téléchargement direct · ✔ Installé en une minute',
     f_title: 'Tout dans un seul logiciel', f_lead: 'Tout ce dont un magasin a besoin, de la vente au bénéfice.',
-    p_title: 'Choisissez votre Pack', p_lead: 'Payé une fois, mises à jour gratuites.', ask: 'Prix sur demande', order: 'Commander ce Pack', popular: 'Le plus choisi',
+    p_title: 'Choisissez votre Pack', p_lead: 'Payé une fois, mises à jour gratuites.', ask: 'Prix sur demande', save: '👍 Seulement {d} de plus que le Pack 1 : fournisseurs, 3 magasins, employés illimités', order: 'Commander ce Pack', popular: 'Le plus choisi',
     i_title: "Comment l'installer", i_lead: '3 étapes simples, sans aide.',
     s1: 'Téléchargez', s1p: 'Cliquez sur « Télécharger » et attendez la fin du fichier BMPOS-Setup.',
     s2: 'Installez', s2p: "Ouvrez BMPOS-Setup : le logiciel s'installe tout seul, l'icône BMPOS apparaît sur le bureau.",
@@ -267,7 +267,7 @@ function render() {
   document.querySelectorAll('#dl,.dl2').forEach((a) => { a.href = CONFIG.download; a.setAttribute('download', ''); });
   document.getElementById('feats').innerHTML = L.feats.map(([i, h, p]) => `<div class="f"><div class="i">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
   document.getElementById('packlist').innerHTML = L.packs.map(([name, items], n) => `<div class="pk ${n === 1 ? 'star' : ''}" data-badge="${esc(L.popular)}">
-    <h3>${esc(name)}</h3><div class="pr">${esc(CONFIG.prices[n + 1] || L.ask)}</div>
+    <h3>${esc(name)}</h3><div class="pr">${CONFIG.prices[n + 1] ? `${Number(CONFIG.prices[n + 1]).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} ${lang === 'ar' ? 'دج' : 'DA'}` : esc(L.ask)}</div>${n === 1 && CONFIG.prices[1] && CONFIG.prices[2] ? `<div class="save">${esc(L.save.replace('{d}', `${Number(CONFIG.prices[2] - CONFIG.prices[1]).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} ${lang === 'ar' ? 'دج' : 'DA'}`))}</div>` : ''}
     <ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <a class="btn wa" target="_blank" rel="noopener" href="${waLink(L.wa_pack.replace('{pack}', name))}">💬 ${esc(L.order)}</a></div>`).join('');
   document.getElementById('faqs').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
