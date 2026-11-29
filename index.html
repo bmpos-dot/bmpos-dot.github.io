@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMPOS — برنامج البيع وتسيير المحل</title>
+<meta name="description" content="BMPOS : logiciel de caisse et de gestion de stock pour les magasins en Algérie. Arabe / Français, fonctionne sans internet. Téléchargement direct.">
+<meta property="og:title" content="BMPOS — برنامج البيع وتسيير المحل">
+<meta property="og:description" content="فواتير، مخزون، ديون الزبائن، الصندوق، العمال، وتتبع المحل من التيليفون. يخدم بلا انترنت.">
+<meta property="og:image" content="BMPOS-fonctionnalites.png">
+<link rel="icon" href="bmpos-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script>
+  // ====== ✏️ CHANGE HERE ONLY ======
+  const CONFIG = {
+    whatsapp: '213799382412',                 // WhatsApp number, international form without "+"
+    download: 'BMPOS-Setup.exe',              // link of the installation file (same folder, GitHub, Drive…)
+    version: '1.9.7',
+    size: '51 MB',
+    prices: { 1: '', 2: '', 3: '' },          // e.g. '15 000 دج' — empty = "ask us"
+    facebookPixel: '',                        // Facebook pixel ID (ads) — empty = none
+    tiktokPixel: '',                          // TikTok pixel ID — empty = none
+  };
+  // =================================
+  // On GitHub Pages (xxx.github.io) the installer comes from the repository's latest Release:
+  // https://github.com/<user>/<repo>/releases/latest/download/BMPOS-Setup.exe — always the newest version.
+  if (/\.github\.io$/i.test(location.hostname)) {
+    const user = location.hostname.split('.')[0];
+    const first = location.pathname.split('/').filter(Boolean)[0];
+    const repo = first && !/\.html?$/i.test(first) ? first : `${user}.github.io`;
+    CONFIG.download = `https://github.com/${user}/${repo}/releases/latest/download/BMPOS-Setup.exe`;
+  }
+</script>
+<style>
+:root{--blue:#1d4ed8;--blue2:#2563eb;--dark:#0b2a6b;--ink:#0f172a;--mut:#475569;--bg:#f1f5fd;--card:#fff;--line:#e2e8f0;--ok:#16a34a;--wa:#25d366;--yel:#fde047}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,26,68,.92);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+nav img{width:36px;height:36px;border-radius:9px;background:#fff;padding:3px}
+nav b{font-size:20px;font-weight:900;letter-spacing:1px;direction:ltr}
+nav .sp{flex:1}
+nav .lk{display:flex;gap:18px;font-weight:600;font-size:15px}
+nav .lk a{opacity:.85}nav .lk a:hover{opacity:1}
+.lang{border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;background:none;color:#fff;font-family:inherit}
+@media(max-width:720px){nav .lk{display:none}}
+.hero{color:#fff;background:radial-gradient(circle at 85% 0,#3b82f6 0,transparent 45%),radial-gradient(circle at 0 100%,#2563eb 0,transparent 40%),linear-gradient(160deg,#071a44,#0b2a6b 50%,#0f3a99);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shot img{max-width:340px}}
+.tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:4px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.tag b{color:var(--yel)}
+h1{font-size:clamp(32px,6vw,54px);font-weight:900;line-height:1.2}
+h1 span{color:var(--yel)}
+.hero p.sub{font-size:clamp(17px,2.4vw,21px);color:#dbeafe;margin:14px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:14px 22px;font-weight:800;font-size:18px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dl{background:var(--yel);color:var(--dark);box-shadow:0 10px 28px rgba(253,224,71,.35)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 10px 28px rgba(37,211,102,.3)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.meta{margin-top:14px;font-size:14px;color:#bfdbfe}
+.shot img{width:100%;max-width:440px;display:block;margin:auto;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+section{padding:64px 0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:900;text-align:center;margin-bottom:8px}
+.lead{text-align:center;color:var(--mut);font-size:18px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.f{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(15,23,42,.06);border:1px solid var(--line)}
+.f .i{font-size:32px}
+.f h3{font-size:19px;color:var(--blue);margin:6px 0}
+.f p{color:var(--mut);font-size:15px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:stretch}
+.pk{background:var(--card);border-radius:22px;padding:26px 22px;border:2px solid var(--line);display:flex;flex-direction:column}
+.pk.star{border-color:var(--blue);box-shadow:0 18px 40px rgba(29,78,216,.18);position:relative}
+.pk.star::before{content:attr(data-badge);position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--blue);color:#fff;border-radius:20px;padding:2px 14px;font-size:13px;font-weight:800;white-space:nowrap}
+[dir=ltr] .pk.star::before{transform:translateX(-50%)}
+.pk h3{font-size:24px;font-weight:900}
+.pk .pr{font-size:26px;font-weight:900;color:var(--blue);margin:8px 0 14px}
+.pk ul{list-style:none;flex:1;margin-bottom:18px}
+.pk li{padding:5px 0;padding-inline-start:26px;position:relative;font-size:15.5px;border-bottom:1px dashed var(--line)}
+.pk li::before{content:"✓";position:absolute;inset-inline-start:2px;color:var(--ok);font-weight:900}
+.pk .btn{justify-content:center;font-size:16px;padding:12px}
+.pk .btn.wa{box-shadow:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;counter-reset:s}
+.st{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line);position:relative}
+.st::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:18px;width:38px;height:38px;border-radius:50%;background:var(--yel);color:var(--dark);font-weight:900;display:grid;place-items:center;font-size:20px;border:3px solid var(--dark)}
+.st h3{margin:10px 0 6px;font-size:19px}
+.st p{color:var(--mut);font-size:15px}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px 18px;margin-top:18px;font-size:15px}
+.dark{background:linear-gradient(160deg,#071a44,#0b2a6b);color:#fff}
+.dark .lead{color:#bfdbfe}
+details{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
+details summary{font-weight:800;cursor:pointer;font-size:17px}
+details p{color:var(--mut);margin-top:8px}
+.cta{text-align:center}
+.cta .btns{justify-content:center;margin-top:20px}
+footer{background:#050f2b;color:#94a3b8;text-align:center;padding:26px 16px;font-size:14px}
+.float{position:fixed;bottom:18px;inset-inline-end:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:20;font-size:30px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <img src="bmpos-icon.png" alt=""><b>BMPOS</b><span class="sp"></span>
+  <div class="lk"><a href="#features" data-t="n_features"></a><a href="#packs" data-t="n_packs"></a><a href="#install" data-t="n_install"></a><a href="#faq" data-t="n_faq"></a></div>
+  <button class="lang" id="lang" type="button">Français</button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="tag" data-t="tag" data-html></div>
+    <h1 data-t="h1" data-html></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="btns">
+      <a class="btn dl" id="dl" href="#"><span>⬇</span><span><span data-t="download"></span><small data-t="dl_meta" id="dlmeta"></small></span></a>
+      <a class="btn wa" data-wa="wa_hello" href="#">💬 <span data-t="contact"></span></a>
+    </div>
+    <div class="meta" data-t="meta"></div>
+  </div>
+  <div class="shot"><img src="BMPOS-fonctionnalites.png" alt="BMPOS" loading="eager"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2 data-t="f_title"></h2><p class="lead" data-t="f_lead"></p>
+  <div class="grid" id="feats"></div>
+</div></section>
+
+<section id="packs" style="background:#e8effd"><div class="wrap">
+  <h2 data-t="p_title"></h2><p class="lead" data-t="p_lead"></p>
+  <div class="packs" id="packlist"></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2 data-t="i_title"></h2><p class="lead" data-t="i_lead"></p>
+  <div class="steps">
+    <div class="st"><h3 data-t="s1"></h3><p data-t="s1p"></p></div>
+    <div class="st"><h3 data-t="s2"></h3><p data-t="s2p"></p></div>
+    <div class="st"><h3 data-t="s3"></h3><p data-t="s3p"></p></div>
+  </div>
+  <div class="note" data-t="smartscreen" data-html></div>
+</div></section>
+
+<section id="faq" style="background:#e8effd"><div class="wrap" style="max-width:820px">
+  <h2 data-t="q_title" style="margin-bottom:24px"></h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="dark cta"><div class="wrap">
+  <h2 data-t="c_title"></h2><p class="lead" data-t="c_lead"></p>
+  <div class="btns">
+    <a class="btn dl dl2" href="#">⬇ <span data-t="download"></span></a>
+    <a class="btn wa" data-wa="wa_hello" href="#">💬 WhatsApp</a>
+  </div>
+</div></section>
+
+<footer><span data-t="foot"></span> · <span class="ltr" id="ver"></span></footer>
+<a class="float" data-wa="wa_hello" href="#" aria-label="WhatsApp">💬</a>
+
+<script>
+const T = {
+  ar: {
+    n_features: 'المميزات', n_packs: 'الأسعار', n_install: 'التثبيت', n_faq: 'أسئلة',
+    tag: '🏪 مصنوع للمحلات الجزائرية · <b>يخدم بلا انترنت</b>',
+    h1: 'برنامج <span>BMPOS</span><br>للبيع وتسيير المحل',
+    sub: 'فواتير، مخزون، ديون الزبائن، الصندوق، العمال، وتتبع محلك من التيليفون. بالعربية والفرنسية.',
+    download: 'حمّل وجرّب مجانا', dl_meta: 'Windows 10 / 11 · {size}', contact: 'اتصل بنا',
+    meta: '🎁 جرّبو يومين مجانا · ✔ تحميل مباشر · ✔ ثبّتو في دقيقة',
+    f_title: 'كلشي في برنامج واحد', f_lead: 'كل واش يحتاجو المحل، من البيع حتى الأرباح.',
+    p_title: 'اختار الـ Pack تاعك', p_lead: 'تخلّص مرة وحدة، والتحديثات مجانية.', ask: 'راسلنا للسعر', order: 'اطلب هذا الـ Pack', popular: 'الأكثر طلبا',
+    i_title: 'كيفاش تثبّت البرنامج', i_lead: '3 خطوات ساهلة، بلا ما تحتاج حتى واحد.',
+    s1: 'حمّل البرنامج', s1p: 'اضغط «تحميل البرنامج» وخلّي الملف BMPOS-Setup يكمل التحميل.',
+    s2: 'ثبّتو', s2p: 'حل الملف BMPOS-Setup. البرنامج يتثبّت وحدو، وتبان أيقونة BMPOS في البيرو.',
+    s3: 'جرّب يومين، ومن بعد فعّلو', s3p: 'البرنامج يخدم كامل يومين مجانا. باش تكمل، اضغط «تفعيل» وابعثلنا «رمز الحاسوب» في WhatsApp، نبعثولك كود التفعيل.',
+    smartscreen: '⚠️ <b>إذا Windows قالك «Windows a protégé votre ordinateur»:</b> اضغط <b>«Informations complémentaires»</b> ومن بعد <b>«Exécuter quand même»</b>. هذا عادي للبرامج الجديدة.',
+    q_title: 'أسئلة متكررة',
+    faq: [
+      ['يحتاج انترنت؟', 'لا. البرنامج يخدم كامل بلا انترنت. الانترنت يلزم غير لتتبع المحل من التيليفون.'],
+      ['واش يخدم في Windows 7؟', 'لا، يحتاج Windows 10 ولا Windows 11 (64 bits).'],
+      ['البيانات تاعي محمية؟', 'إيه. البرنامج يدير نسخة احتياطية كل يوم وحدو، وتقدر تحط نسخة ثانية في فلاش ديسك.'],
+      ['نقدر نخدم بزوج PC ولا عدة محلات؟', 'إيه. عدة محلات في برنامج واحد، وكل عامل بالرمز تاعو والصلاحيات تاعو.'],
+      ['كيفاش يجيني التحديث؟', 'نبعثولك ملف صغير في WhatsApp، تحلو والبرنامج يتحدّث وحدو بلا ما تخسر حتى حاجة. مجاني.'],
+      ['واش كاين تجربة مجانية؟', 'إيه، يومين كاملين بكل المميزات، بلا ما تخلّص. من بعد تختار الـ Pack وتفعّل.'],
+      ['كيفاش نخلّص؟', 'راسلنا في WhatsApp ونتفاهمو. كي تخلّص نبعثولك كود التفعيل ديراكت.'],
+    ],
+    c_title: 'جرّب BMPOS يومين مجانا', c_lead: 'حمّلو دروك وجرّبو في محلك. كي يعجبك، راسلنا باش نفعّلوهولك.',
+    foot: '© BMPOS — برنامج البيع وتسيير المحل', wa_hello: 'السلام عليكم، حاب نعرف على برنامج BMPOS', wa_pack: 'السلام عليكم، حاب نطلب {pack} تاع BMPOS',
+    feats: [
+      ['⚡', 'البيع السريع', 'سكانير، ميزان (كغ، لتر، متر)، تخفيض، بيع بالكريدي.'],
+      ['🧾', 'فواتير ووثائق', 'فاتورة، BL، Proforma، طلبية. TVA كيما تحب والمبلغ بالحروف.'],
+      ['📦', 'المخزون', 'تنبيه كي تنقص السلعة، تاريخ الصلاحية، جرد، استيراد من Excel.'],
+      ['👥', 'الزبائن والديون', 'حساب كل زبون، تذكير بالدين في WhatsApp، نقاط الوفاء.'],
+      ['🚚', 'الموردين والشراء', 'وصل الشراء يدخّل السلعة، ديون الموردين وإرجاع السلعة.'],
+      ['💰', 'الصندوق', 'دخول وخروج الدراهم، إغلاق اليوم (Z)، الكيسة تتحل وحدها.'],
+      ['👨‍💼', 'العمال', 'كل عامل برمز PIN، صلاحيات بالتفصيل، شكون باع واش.'],
+      ['📊', 'التقارير والأرباح', 'الفائدة كل يوم وشهر، أكثر السلع مبيعا، ملفات للمحاسب.'],
+      ['📱', 'تتبع من التيليفون', 'شوف محلك من أي بلاصة، وإشعار كي يفوت موعد دين زبون.'],
+      ['🔒', 'الأمان', 'نسخة احتياطية يومية، استرجاع كلمة السر، عدة محلات.'],
+    ],
+    packs: [
+      ['Pack 1 — Essentiel', ['محل واحد، 2 عمال', 'البيع والتيكي والفواتير', 'المخزون والزبائن والديون', 'الصندوق وإغلاق اليوم', 'التقارير والأرباح']],
+      ['Pack 2 — Pro', ['حتى 3 محلات، عمال بلا حدود', 'كلشي تاع Pack 1', 'الموردين والشراء', 'تذكير الديون ونقاط الوفاء', 'استيراد Excel وملفات المحاسب']],
+      ['Pack 3 — Premium', ['محلات بلا حدود', 'كلشي تاع Pack 2', 'تتبع المحل من التيليفون', 'إشعارات في التيليفون', 'البيع أونلاين والطرود']],
+    ],
+  },
+  fr: {
+    n_features: 'Fonctions', n_packs: 'Tarifs', n_install: 'Installation', n_faq: 'Questions',
+    tag: '🏪 Fait pour les magasins algériens · <b>marche sans internet</b>',
+    h1: 'Le logiciel <span>BMPOS</span><br>pour vendre et gérer',
+    sub: 'Factures, stock, crédits clients, caisse, employés, et votre magasin suivi sur le téléphone. En arabe et en français.',
+    download: 'Télécharger et essayer', dl_meta: 'Windows 10 / 11 · {size}', contact: 'Nous contacter',
+    meta: '🎁 Essai gratuit 2 jours · ✔ Téléchargement direct · ✔ Installé en une minute',
+    f_title: 'Tout dans un seul logiciel', f_lead: 'Tout ce dont un magasin a besoin, de la vente au bénéfice.',
+    p_title: 'Choisissez votre Pack', p_lead: 'Payé une fois, mises à jour gratuites.', ask: 'Prix sur demande', order: 'Commander ce Pack', popular: 'Le plus choisi',
+    i_title: "Comment l'installer", i_lead: '3 étapes simples, sans aide.',
+    s1: 'Téléchargez', s1p: 'Cliquez sur « Télécharger » et attendez la fin du fichier BMPOS-Setup.',
+    s2: 'Installez', s2p: "Ouvrez BMPOS-Setup : le logiciel s'installe tout seul, l'icône BMPOS apparaît sur le bureau.",
+    s3: 'Essayez 2 jours, puis activez', s3p: "Le logiciel est complet pendant 2 jours gratuits. Ensuite, cliquez sur « Activer » et envoyez le « code de l'ordinateur » sur WhatsApp : vous recevez le code d'activation.",
+    smartscreen: "⚠️ <b>Si Windows affiche « Windows a protégé votre ordinateur » :</b> cliquez sur <b>« Informations complémentaires »</b> puis <b>« Exécuter quand même »</b>. C'est normal pour un nouveau logiciel.",
+    q_title: 'Questions fréquentes',
+    faq: [
+      ['Faut-il internet ?', 'Non. Le logiciel marche entièrement sans internet. Internet sert seulement au suivi sur téléphone.'],
+      ['Marche-t-il sous Windows 7 ?', 'Non, il faut Windows 10 ou 11 (64 bits).'],
+      ['Mes données sont-elles protégées ?', 'Oui : sauvegarde automatique chaque jour, et une 2e copie possible sur clé USB.'],
+      ['Plusieurs PC ou magasins ?', 'Oui : plusieurs magasins dans un logiciel, chaque employé avec son code et ses droits.'],
+      ['Comment recevoir les mises à jour ?', 'Nous envoyons un petit fichier sur WhatsApp : ouvrez-le, le logiciel se met à jour sans rien perdre. Gratuit.'],
+      ['Y a-t-il un essai gratuit ?', 'Oui : 2 jours complets avec toutes les fonctions, sans payer. Ensuite vous choisissez le Pack et activez.'],
+      ['Comment payer ?', "Écrivez-nous sur WhatsApp. Après paiement, vous recevez le code d'activation."],
+    ],
+    c_title: 'Essayez BMPOS 2 jours gratuitement', c_lead: 'Téléchargez-le et essayez-le dans votre magasin. Il vous plaît ? Écrivez-nous pour l\'activer.',
+    foot: '© BMPOS — Logiciel de caisse et de gestion', wa_hello: 'Bonjour, je voudrais des informations sur BMPOS', wa_pack: 'Bonjour, je voudrais commander {pack} de BMPOS',
+    feats: [
+      ['⚡', 'Vente rapide', 'Scanner, balance (kg, L, m), remise, vente à crédit.'],
+      ['🧾', 'Factures', 'Facture, BL, proforma, commande. TVA au choix, montant en lettres.'],
+      ['📦', 'Stock', 'Alerte de rupture, dates de péremption, inventaire, import Excel.'],
+      ['👥', 'Clients et crédits', 'Compte de chaque client, rappel WhatsApp, points de fidélité.'],
+      ['🚚', 'Fournisseurs', "Bons d'achat qui entrent en stock, dettes fournisseurs, retours."],
+      ['💰', 'Caisse', 'Entrées et sorties, clôture Z, tiroir-caisse qui s\'ouvre seul.'],
+      ['👨‍💼', 'Employés', 'Code PIN par employé, droits détaillés, qui a vendu quoi.'],
+      ['📊', 'Rapports', 'Bénéfice du jour et du mois, meilleures ventes, fichiers comptables.'],
+      ['📱', 'Suivi sur téléphone', 'Votre magasin partout, et une notification à chaque dette échue.'],
+      ['🔒', 'Sécurité', 'Sauvegarde quotidienne, mot de passe récupérable, multi-magasins.'],
+    ],
+    packs: [
+      ['Pack 1 — Essentiel', ['1 magasin, 2 employés', 'Vente, tickets et factures', 'Stock, clients et crédits', 'Caisse et clôture du jour', 'Rapports et bénéfices']],
+      ['Pack 2 — Pro', ["Jusqu'à 3 magasins, employés illimités", 'Tout le Pack 1', 'Fournisseurs et achats', 'Rappels de dettes et fidélité', 'Import Excel et fichiers comptables']],
+      ['Pack 3 — Premium', ['Magasins illimités', 'Tout le Pack 2', 'Suivi sur téléphone', 'Notifications sur téléphone', 'Vente en ligne et colis']],
+    ],
+  },
+};
+let lang = 'ar'; // Arabic first; French when the visitor chose it\ntry { if (localStorage.getItem('bmpos.lang') === 'fr') lang = 'fr'; } catch (e) { /* private mode */ }
+const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function render() {
+  const L = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const v = String(L[el.dataset.t] || '').replace('{size}', CONFIG.size);
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLink(L[a.dataset.wa]); a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('#dl,.dl2').forEach((a) => { a.href = CONFIG.download; a.setAttribute('download', ''); });
+  document.getElementById('feats').innerHTML = L.feats.map(([i, h, p]) => `<div class="f"><div class="i">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  document.getElementById('packlist').innerHTML = L.packs.map(([name, items], n) => `<div class="pk ${n === 1 ? 'star' : ''}" data-badge="${esc(L.popular)}">
+    <h3>${esc(name)}</h3><div class="pr">${esc(CONFIG.prices[n + 1] || L.ask)}</div>
+    <ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <a class="btn wa" target="_blank" rel="noopener" href="${waLink(L.wa_pack.replace('{pack}', name))}">💬 ${esc(L.order)}</a></div>`).join('');
+  document.getElementById('faqs').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  document.getElementById('lang').textContent = lang === 'ar' ? 'Français' : 'العربية';
+  document.getElementById('ver').textContent = `v${CONFIG.version}`;
+  document.title = lang === 'ar' ? 'BMPOS — برنامج البيع وتسيير المحل' : 'BMPOS — Logiciel de caisse et de gestion';
+}
+document.getElementById('lang').onclick = () => { lang = lang === 'ar' ? 'fr' : 'ar'; try { localStorage.setItem('bmpos.lang', lang); } catch (e) { /* private mode */ } render(); };
+render();
+
+// ads pixels (only when an ID is set): count downloads and WhatsApp contacts as leads
+function track(event) {
+  if (window.fbq) window.fbq('track', event === 'download' ? 'Lead' : 'Contact');
+  if (window.ttq) window.ttq.track(event === 'download' ? 'Download' : 'Contact');
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  if (a.matches('#dl,.dl2')) track('download');
+  else if (a.href.includes('wa.me')) track('contact');
+});
+if (CONFIG.facebookPixel) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.facebookPixel); fbq('track', 'PageView');
+}
+if (CONFIG.tiktokPixel) {
+  !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=n;var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(CONFIG.tiktokPixel);ttq.page()}(window,document,'ttq');
+}
+</script>
+</body>
+</html>
