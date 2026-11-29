@@ -168,7 +168,7 @@ const T = {
     tag: '🏪 مصنوع للمحلات الجزائرية · <b>يخدم بلا انترنت</b>',
     h1: 'برنامج <span>BMPOS</span><br>للبيع وتسيير المحل',
     sub: 'فواتير، مخزون، ديون الزبائن، الصندوق، العمال، وتتبع محلك من التيليفون. بالعربية والفرنسية.',
-    download: 'حمّل وجرّب مجانا', dl_meta: 'Windows 10 / 11 · {size}', contact: 'اتصل بنا',
+    download: 'حمّل وجرّب مجانا', dl_meta: '⁦Windows 10 / 11 · {size}⁩', contact: 'اتصل بنا',
     meta: '🎁 جرّبو يومين مجانا · ✔ تحميل مباشر · ✔ ثبّتو في دقيقة',
     f_title: 'كلشي في برنامج واحد', f_lead: 'كل واش يحتاجو المحل، من البيع حتى الأرباح.',
     p_title: 'اختار الـ Pack تاعك', p_lead: 'تخلّص مرة وحدة، والتحديثات مجانية.', ask: 'راسلنا للسعر', save: '👍 غير {d} زيادة على Pack 1، وتربح الموردين، 3 محلات وعمال بلا حدود', order: 'اطلب هذا الـ Pack', popular: 'الأكثر طلبا',
@@ -254,6 +254,8 @@ const T = {
 };
 let lang = 'ar'; // Arabic first; French when the visitor chose it\ntry { if (localStorage.getItem('bmpos.lang') === 'fr') lang = 'fr'; } catch (e) { /* private mode */ }
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+// an amount kept in one piece (in Arabic text the space of "18 000" would show "000 18")
+const money = (n) => `<span class="ltr" style="white-space:nowrap">${Number(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ')}</span> ${lang === 'ar' ? 'دج' : 'DA'}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function render() {
   const L = T[lang];
@@ -267,7 +269,7 @@ function render() {
   document.querySelectorAll('#dl,.dl2').forEach((a) => { a.href = CONFIG.download; a.setAttribute('download', ''); });
   document.getElementById('feats').innerHTML = L.feats.map(([i, h, p]) => `<div class="f"><div class="i">${i}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
   document.getElementById('packlist').innerHTML = L.packs.map(([name, items], n) => `<div class="pk ${n === 1 ? 'star' : ''}" data-badge="${esc(L.popular)}">
-    <h3>${esc(name)}</h3><div class="pr">${CONFIG.prices[n + 1] ? `${Number(CONFIG.prices[n + 1]).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} ${lang === 'ar' ? 'دج' : 'DA'}` : esc(L.ask)}</div>${n === 1 && CONFIG.prices[1] && CONFIG.prices[2] ? `<div class="save">${esc(L.save.replace('{d}', `${Number(CONFIG.prices[2] - CONFIG.prices[1]).toLocaleString('fr-FR').replace(/\u202f/g, ' ')} ${lang === 'ar' ? 'دج' : 'DA'}`))}</div>` : ''}
+    <h3>${esc(name)}</h3><div class="pr">${CONFIG.prices[n + 1] ? money(CONFIG.prices[n + 1]) : esc(L.ask)}</div>${n === 1 && CONFIG.prices[1] && CONFIG.prices[2] ? `<div class="save">${esc(L.save).replace('{d}', money(CONFIG.prices[2] - CONFIG.prices[1]))}</div>` : ''}
     <ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <a class="btn wa" target="_blank" rel="noopener" href="${waLink(L.wa_pack.replace('{pack}', name))}">💬 ${esc(L.order)}</a></div>`).join('');
   document.getElementById('faqs').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
